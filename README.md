@@ -1,36 +1,45 @@
 # Notecast
 
-An ultra-lightweight, single-process native macOS floating Markdown scratchpad built with Swift 6, AppKit, and Carbon `RegisterEventHotKey` — zero Electron/WebViews, zero helper processes, and no Accessibility permissions required.
+A small notepad that floats over your other windows. Press `⌥⌘N` in any app, write the thought down, and press it again to put it away. Turn on sync and the same notes are on your other devices and in the browser.
 
-## Download
+## Download for Mac
 
-Download the latest Apple Silicon (`.dmg` or `.zip`) build directly from [GitHub Releases](https://github.com/quakeship/notecast-releases/releases/latest):
+**[Download the latest version](https://github.com/quakeship/notecast-releases/releases/latest)** (free, about 2 MB). It needs macOS 14 or later on an Apple Silicon Mac (M1 or newer).
 
-1. Open `Notecast-v*-arm64.dmg` and drag **Notecast** into **Applications** (or unzip `Notecast-v*-arm64.zip`).
-2. Because this release is ad-hoc signed rather than Apple Developer notarized, if macOS Gatekeeper blocks the first open, clear the quarantine attribute once:
+1. Open `Notecast-v*-arm64.dmg` and drag **Notecast** into **Applications**.
+2. Notecast isn't notarized by Apple yet, so macOS may block it the first time. If it does, run this once in Terminal, then open it again:
 
 ```bash
-xattr -cr /Applications/Notecast.app
+xattr -dr com.apple.quarantine /Applications/Notecast.app
 ```
+
+Updating? Quit Notecast and replace the app in Applications. Your notes stay where they are.
+
+## The same notes everywhere
+
+- **Google Drive sync:** sign in with Google in Settings and your notes stay the same on all your devices. It's optional, and off until you sign in.
+- **In any browser:** read and edit your notes at [quakeship.com/notecast](https://quakeship.com/notecast/).
+- **Changed a note on two devices?** Both versions are kept.
+- **Private:** your notes go straight to a private folder in your own Drive, never through our servers. There is no Notecast account, no ads and no tracking. See the [privacy policy](https://quakeship.com/apps/notecast-privacy).
+
+Android and Windows versions are on their way.
 
 ## Features
 
-- **Instant Global Hotkey** (`⌥⌘N` by default, configurable in Settings) — always opens back into the note view on the last note you were working on
-- **12 Background Themes & Active Neon Glow**: choose directly from a visual color swatch palette in Settings — **Charcoal** (default), **Graphite**, **Pure Black**, **Midnight Slate**, **Deep Indigo**, **Nordic Blue**, **Warm Espresso**, **Deep Forest**, **Plum Noir**, **Warm Paper**, **Cool Mist**, or **Translucent HUD**, paired with a luminous neon edge glow when focused (Cyan, Violet, Magenta, Emerald, or Amber)
-- **Ghost Outline Mode (Optional)**: turn transparent when unfocused — hiding all text while keeping a high-contrast dual-tone reticle outline (visible on both light and dark backgrounds), a fully click-through left 55%, and a subtly shaded click-to-wake right 45% zone
-- **Always-On-Top Floating Panel**: stays above other apps and full-screen Spaces while windows underneath remain interactable
-- **Multi-Note Library & Built-In Search / Command Palette**:
-  - `⌘P` opens the Raycast-style search & command palette (search notes or type `>` for commands)
-  - `⌘⇧P` opens **Notes-Only Search** to jump directly between notes
-  - `⌘N` creates a new note
-  - `⌘L` opens the notes list to switch or delete notes
-- **Selectable Fonts (with Live Preview)**: choose Sofia Sans (default, bundled if needed), System (SF Pro), SF Pro Rounded, New York (Serif), SF Mono, Avenir Next, Menlo, Georgia, Helvetica Neue, or any installed macOS font family. Preview fonts with `↑`/`↓` in the picker and resize text with `⌘+` / `⌘-` / `⌘0`.
-- **Live Markdown Styling & Smart Editing**: headings (`#`–`####`), **bold**, *italic*, ***bold italic***, ~~strikethrough~~, `` `inline code` ``, `> blockquotes`, auto-continuing lists, and clickable `- [ ]` / `- [x]` checklists
-- **Atomic Persistence & Size Memory**: remembers window position and resized dimensions, and saves each note atomically under `~/Library/Application Support/Notecast/notes/`
+- **Three window modes** for when you click away:
+  - **Floating:** stays on top, as it is
+  - **Ghost:** fades to an outline you can click through
+  - **Tucked away:** shrinks to an icon at the edge of the screen
+- **Formats as you type:** headings, bold, italic, code, quotes, lists and checklists you can tick, all plain Markdown underneath
+- **Search everything:** `⌘P` finds any note or command
+- **Picks up where you left off:** each note reopens at the place you last scrolled to
+- **Make it yours:** 12 backgrounds, 12 glow colors, any font on your Mac, and pinch to change the text size
+- **Light:** a native Mac app with no helper processes, and no special permissions needed
+- **Your files:** every note is a plain Markdown file in `~/Library/Application Support/Notecast/notes/`
 
-## Keyboard Shortcuts
+## Keyboard shortcuts
 
-### Global & In-Window Navigation
+### Getting around
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -42,7 +51,7 @@ xattr -cr /Applications/Notecast.app
 | `Esc` | Dismiss palette or notes list |
 | `⌘,` | Open Settings |
 
-### Markdown Editing & View
+### Writing
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -52,9 +61,10 @@ xattr -cr /Applications/Notecast.app
 | `⌘⇧X` | Strikethrough (`~~text~~`) |
 | `⌘↩` or `⌘⇧L` | Toggle checklist (`- [ ]` ↔ `- [x]`) |
 | `Tab` / `⇧Tab` | Indent / outdent list items or selection |
-| `⌘+` / `⌘-` / `⌘0` | Increase / decrease / reset font size |
+| `⌘+` / `⌘-` / `⌘0`, or pinch | Increase / decrease / reset font size |
 
+## Help
 
-## Source
+Questions or problems: [support@quakeship.com](mailto:support@quakeship.com)
 
 This repository holds downloads only. The source is private.
